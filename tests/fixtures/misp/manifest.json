@@ -1,0 +1,41 @@
+{
+ "11111111-0000-4000-8000-000000000001": {
+  "info": "SAMPLE: Spearphishing campaign against Ukrainian ministries",
+  "date": "2026-11-22",
+  "Tag": [
+   {
+    "name": "misp-galaxy:threat-actor=\"Sofacy\""
+   },
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "11111111-0000-4000-8000-000000000002": {
+  "info": "SAMPLE: Commodity botnet indicators",
+  "date": "2026-11-21",
+  "Tag": [
+   {
+    "name": "tlp:clear"
+   }
+  ]
+ },
+ "11111111-0000-4000-8000-000000000003": {
+  "info": "SAMPLE: Old Sofacy event",
+  "date": "2025-01-01",
+  "Tag": [
+   {
+    "name": "misp-galaxy:threat-actor=\"Sofacy\""
+   }
+  ]
+ },
+ "11111111-0000-4000-8000-000000000004": {
+  "info": "SAMPLE: Snake implant indicators",
+  "date": "2026-11-19",
+  "Tag": [
+   {
+    "name": "misp-galaxy:threat-actor=\"Snake\""
+   }
+  ]
+ }
+}

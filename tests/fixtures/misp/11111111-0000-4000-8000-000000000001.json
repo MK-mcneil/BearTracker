@@ -1,0 +1,22 @@
+{
+ "Event": {
+  "info": "SAMPLE: Spearphishing campaign against Ukrainian ministries",
+  "Tag": [
+   {
+    "name": "misp-galaxy:mitre-attack-pattern=\"Spearphishing Link - T1566.002\""
+   }
+  ],
+  "Attribute": [
+   {
+    "type": "link",
+    "value": "https://example.org/reports/sample-apt28-ukraine"
+   },
+   {
+    "type": "domain",
+    "value": "example.invalid",
+    "comment": "phishing domain"
+   }
+  ],
+  "Object": []
+ }
+}

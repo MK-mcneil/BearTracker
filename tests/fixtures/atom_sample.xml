@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SAMPLE DATA for tests only. -->
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Sample News</title>
+  <id>urn:sample-news</id>
+  <updated>2026-11-25T12:00:00Z</updated>
+  <entry>
+    <title>SAMPLE: NoName057(16) claims DDoS on Lithuanian sites</title>
+    <link href="https://example.org/news/noname-lithuania"/>
+    <id>urn:sample-news:1</id>
+    <updated>2026-11-25T12:00:00Z</updated>
+    <summary>The pro-Russian group claimed DDoS attacks on Lithuanian government websites.</summary>
+  </entry>
+  <entry>
+    <title>SAMPLE: Russia-linked ransomware gang leaks data</title>
+    <link href="https://example.org/news/ransomware"/>
+    <id>urn:sample-news:2</id>
+    <updated>2026-11-24T12:00:00Z</updated>
+    <summary>Keyword-only match on a feed with discovery off: must be skipped.</summary>
+  </entry>
+</feed>

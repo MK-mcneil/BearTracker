@@ -1,0 +1,36 @@
+# GitHub Actions: runs automatically on GitHub every time you push.
+# It re-imports ATT&CK, validates the data, and rebuilds the dashboard data.
+# If validation fails, you get a red X on the commit and an email --
+# a safety net so a typo never reaches the live site unnoticed.
+
+name: Validate data
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Import MITRE ATT&CK
+        run: python scripts/import_attack.py
+
+      - name: Run tests
+        run: python -m unittest discover tests -v
+
+      - name: Validate dataset
+        run: python scripts/validate.py
+
+      - name: Build dashboard data
+        run: python scripts/build.py

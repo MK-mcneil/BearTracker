@@ -1,0 +1,72 @@
+{
+ "values": [
+  {
+   "value": "APT28",
+   "meta": {
+    "country": "RU",
+    "synonyms": [
+     "Sofacy",
+     "Fancy Bear",
+     "Grizzly Steppe"
+    ]
+   }
+  },
+  {
+   "value": "APT29",
+   "meta": {
+    "country": "RU",
+    "synonyms": [
+     "Cozy Bear",
+     "Grizzly Steppe"
+    ]
+   }
+  },
+  {
+   "value": "Callisto",
+   "meta": {
+    "country": "RU",
+    "synonyms": [
+     "COLDRIVER",
+     "Star Blizzard",
+     "SEABORGIUM"
+    ]
+   }
+  },
+  {
+   "value": "Sandworm",
+   "meta": {
+    "country": "RU",
+    "synonyms": [
+     "Seashell Blizzard",
+     "APT44"
+    ]
+   }
+  },
+  {
+   "value": "Void Blizzard",
+   "meta": {
+    "country": "RU",
+    "synonyms": [
+     "Laundry Bear"
+    ]
+   }
+  },
+  {
+   "value": "NoName057(16)",
+   "meta": {
+    "synonyms": [
+     "NoName05716"
+    ]
+   }
+  },
+  {
+   "value": "Energetic Bear",
+   "meta": {
+    "country": "RU",
+    "synonyms": [
+     "Dragonfly"
+    ]
+   }
+  }
+ ]
+}

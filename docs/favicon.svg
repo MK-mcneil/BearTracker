@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- BearTracker favicon: the logo bear without facet lines (too fine at 16px).
+       It turns white when the browser's tab bar is dark, so it never disappears. -->
+  <style>
+    .ink { fill: #000; } .paper { fill: #fff; }
+    @media (prefers-color-scheme: dark) { .ink { fill: #fff; } .paper { fill: #000; } }
+  </style>
+  <polygon class="ink" points="60.0,14.0 57.5,20.0 51.7,22.9 45.3,21.5 41.4,16.3 41.7,9.8 46.2,5.0 52.6,4.2 58.1,7.8"/>
+  <polygon class="ink" points="22.6,16.3 18.6,21.5 12.3,22.9 6.5,20.0 4.0,14.0 5.9,7.8 11.4,4.2 17.8,5.0 22.3,9.8"/>
+  <polygon class="ink" points="12,20 22,15.5 32,14.5 42,15.5 52,20 58,30 59.5,40 54,50 44,58 32,61.5 20,58 10,50 4.5,40 6,30"/>
+  <polygon class="paper" points="15,27.6 28,32.8 26.6,37.2 16,33.4"/>
+  <polygon class="paper" points="49,27.6 36,32.8 37.4,37.2 48,33.4"/>
+  <circle class="ink" cx="23.2" cy="33.6" r="2"/><circle class="ink" cx="40.8" cy="33.6" r="2"/>
+  <polygon class="paper" points="22,39 42,39 47.5,49 40,57.5 24,57.5 16.5,49"/>
+  <polygon class="ink" points="25.5,40.4 38.5,40.4 35.5,45.4 28.5,45.4"/>
+  <polygon class="ink" points="20,50 26,47.6 32,49.6 38,47.6 44,50 38.5,55.6 25.5,55.6"/>
+  <polygon class="paper" points="24.8,48.4 28.8,49.2 26.8,53.8"/>
+  <polygon class="paper" points="35.2,49.2 39.2,48.4 37.2,53.8"/>
+</svg>

@@ -1,0 +1,40 @@
+# =============================================================================
+# GEOPOLITICAL CONTEXT (OPTIONAL)
+# =============================================================================
+# This file starts empty on purpose. Most cyber operations are not a response
+# to a specific geopolitical event, so nothing is added or linked
+# automatically.
+#
+# Add an entry here ONLY when you want to show a specific event as context
+# on the timeline. Then, if you judge an operation is genuinely related, add
+# its id to that operation's `related_geo` list in cyber.yaml.
+#
+# What appears on the dashboard:
+#   - No entries here   -> no geopolitical row, no lag chart (the default)
+#   - Entries here      -> a "Geopolitical context" row of diamonds on the timeline
+#   - Entries + links   -> dashed link lines and a "lag" chart (days between them)
+#
+# Field guide:
+#   id          unique, lowercase, e.g. geo-2022-invasion
+#   date        YYYY-MM-DD (use the first day if it was a multi-day event)
+#   title       short headline
+#   category    conflict | election | sanctions | diplomacy | alliance | sport | protest | other
+#   countries   ISO 3166 two-letter codes most affected
+#   summary     1-2 sentences of context
+#   source      {name: "...", url: "https://..."}
+#   verified    true once YOU have checked the date and source
+#
+# TEMPLATE -- to use it, delete the "[]" line below, then copy this block
+# and remove the "# " from the start of each line:
+#
+# - id: geo-2022-invasion
+#   date: 2022-02-24
+#   title: Russia launches full-scale invasion of Ukraine
+#   category: conflict
+#   countries: [UA]
+#   summary: Russian forces invade Ukraine from the north, east, and south.
+#   source: {name: "UN News", url: "https://news.un.org/en/story/2022/02/1112592"}
+#   verified: false
+# =============================================================================
+
+[]

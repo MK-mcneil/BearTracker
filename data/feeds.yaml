@@ -1,0 +1,140 @@
+# =============================================================================
+# FEEDS AND COLLECTION SETTINGS  (used by scripts/collect.py)
+# =============================================================================
+# collect.py reads every enabled feed below, keeps items that mention a
+# Russian actor, and writes pre-filled drafts to data/queue/candidates.yaml
+# for review. Nothing goes onto the dashboard without your approval.
+#
+# FEED fields:
+#   name         display name; also used as the draft's source name
+#   type         rss  (RSS or Atom)  |  misp  (a MISP-format feed)
+#   url          the feed address. For a MISP feed, the folder that holds
+#                manifest.json (not manifest.json itself)
+#   reliability  default Admiralty source rating (A-F) pre-filled on drafts.
+#                You still confirm it during review.
+#   discovery    true  = also flag items that only match a keyword such as
+#                        "Russian state-sponsored" (finds actors you don't
+#                        track yet, at the cost of more noise)
+#                false = only keep items that name a known actor
+#   enabled      false to skip a feed without deleting it
+
+# =============================================================================
+
+feeds:
+
+  # --- Government -----------------------------------------------------------
+  - name: CISA advisories
+    type: rss
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+    reliability: A
+    discovery: true
+    enabled: true
+
+  - name: UK NCSC
+    type: rss
+    url: https://www.ncsc.gov.uk/api/1/services/v1/all-rss-feed.xml
+    reliability: A
+    discovery: true
+    enabled: true
+
+  # --- Vendor research ------------------------------------------------------
+  - name: Microsoft Threat Intelligence
+    type: rss
+    url: https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/feed/
+    reliability: B
+    discovery: true
+    enabled: true
+
+  - name: Google Threat Intelligence
+    type: rss
+    url: https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/
+    reliability: B
+    discovery: true
+    enabled: true
+
+  - name: ESET WeLiveSecurity
+    # ESET has said this site is moving to the ESET Blog. If the feed stops
+    # returning items, find the new feed address there.
+    type: rss
+    url: https://www.welivesecurity.com/en/rss/feed/
+    reliability: B
+    discovery: true
+    enabled: true
+
+  - name: Unit 42 (Palo Alto Networks)
+    type: rss
+    url: https://unit42.paloaltonetworks.com/feed/
+    reliability: B
+    discovery: true
+    enabled: true
+
+  # --- News -----------------------------------------------------------------
+  # News is fast but second-hand: rate it C and trace each story back to the
+  # original government or vendor report before accepting it.
+  - name: The Record
+    type: rss
+    url: https://therecord.media/feed
+    reliability: C
+    discovery: false
+    enabled: true
+
+  # --- MISP feeds -----------------------------------------------------------
+  # MISP events are mostly indicator collections built from public reports.
+  # Rate the UNDERLYING report, not the feed: change reliability in review.
+  - name: CIRCL OSINT
+    type: misp
+    url: https://www.circl.lu/doc/misp/feed-osint/
+    reliability: C
+    discovery: false
+    enabled: true
+
+settings:
+  # How far back to look, in days. Override with: collect.py --days 30
+  lookback_days: 120
+
+  # MISP feeds can hold thousands of events; only fetch details for this many
+  # of the newest matches per run.
+  max_misp_events: 40
+
+  # Aliases shorter than this are ignored (too likely to match by accident).
+  min_alias_length: 4
+
+  # Aliases that are also ordinary words or names. They only count when the
+  # item ALSO mentions Russia (see russia_context_terms). Add any that cause
+  # false matches.
+  aliases_need_russia_context:
+    - Snake
+    - Krypton
+    - Popeye
+    - Callisto
+    - IRIDIUM
+    - Armageddon
+    - Waterbug
+    - Swallowtail
+    - Pfinet
+    - Hippo Team
+    - Electrum
+    - Venomous Bear
+    - NoName
+    - Actinium
+    - Nobelium
+    - Sandworm        # also the creatures in Dune
+
+  # Aliases to ignore completely.
+  ignore_aliases: []
+
+  russia_context_terms: [Russia, Russian, Kremlin, GRU, FSB, SVR, Moscow]
+
+  # Phrases that suggest Russian state or hacktivist activity even when no
+  # known actor is named. Only used for feeds with discovery: true.
+  discovery_terms:
+    - Russia-linked
+    - Russia-nexus
+    - Russia-aligned
+    - Russian state-sponsored
+    - Russian state-backed
+    - Russian military intelligence
+    - Russian intelligence services
+    - Russian government-backed
+    - pro-Russian hacktivist
+    - pro-Russian hacktivists

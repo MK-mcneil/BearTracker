@@ -1,0 +1,299 @@
+# =============================================================================
+# ORGANIZATIONS AND ACTOR PROFILES
+# =============================================================================
+# Two levels:
+#   organizations  the parent body (GRU, SVR, FSB, or the hacktivist ecosystem)
+#     actors       the threat groups attributed to that organization
+#
+# Each actor inherits its organization's `service` (which drives the dashboard
+# lanes and colors), so you no longer set `service` on every actor. To move an
+# actor to a different organization, cut its block and paste it under the
+# other organization's `actors:` list.
+#
+# Events (in data/events/) still refer to actors by their `id`.
+#
+# ORGANIZATION fields:
+#   id             short, lowercase, e.g. gru
+#   service        GRU | SVR | FSB | Hacktivist  (must be one of these four)
+#   name           display name
+#   full_name      official or descriptive full name
+#   kind           state | non-state
+#   reports_to     where it sits in the Russian state (state organizations)
+#   mission        its overall role -- the non-cyber context
+#   cyber_role     YOUR assessment of how it uses cyber operations. Rewrite in
+#                  your own words: this is where your Russia expertise shows.
+#   notes          anything else worth knowing (optional)
+#   actors         list of actor profiles (fields below)
+#
+# ACTOR fields:
+#   id               short, lowercase, no spaces. Used as a key everywhere else.
+#   name             the name you'll display (pick ONE canonical name).
+#   unit             the specific unit/center, if publicly attributed
+#   attribution_confidence   low | moderate | high -- YOUR judgment of how solid
+#                    the public attribution of this actor to the organization is
+#   attribution_basis        why you hold that confidence (cite who attributed it)
+#   attack_id        MITRE ATT&CK group ID (G####) or null if ATT&CK doesn't track it.
+#                    scripts/import_attack.py uses this to pull aliases + techniques.
+#   extra_aliases    names ATT&CK doesn't list that you want matched anyway
+#   strategic_purpose    YOUR assessment -- rewrite these in your own words.
+#   priority_targets ISO 3166 two-letter country codes
+#   priority_sectors free text tags; keep them consistent across files
+
+# =============================================================================
+
+organizations:
+
+  # ---------------------------------------------------------------------------
+  - id: gru
+    service: GRU
+    name: GRU
+    full_name: "Main Directorate of the General Staff of the Armed Forces (GU, still widely called GRU)"
+    kind: state
+    reports_to: "Chief of the General Staff / Ministry of Defence"
+    mission: >
+      Russia's military intelligence service. Collects strategic and
+      operational intelligence for the armed forces and conducts covert
+      action abroad, including sabotage and influence operations.
+    cyber_role: >
+      Russia's most aggressive cyber actor and the source of nearly all of its
+      destructive operations. Combines espionage, hack-and-leak, sabotage of
+      critical infrastructure, and deniable fronts posing as hacktivists. Its
+      cyber units operate as an extension of military power.
+    notes: >
+      Officially renamed GU in 2010, but "GRU" remains standard usage.
+    actors:
+
+      - id: apt28
+        name: APT28
+        unit: "85th GTsSS, Military Unit 26165"
+        attribution_confidence: high
+        attribution_basis: >
+          US DOJ indictments (2018) name Unit 26165 officers; corroborated by
+          UK NCSC, German and Dutch government attributions.
+        attack_id: G0007
+        extra_aliases: []
+        strategic_purpose: >
+          Military intelligence collection and hack-and-leak operations against
+          NATO governments, militaries, political parties, and international
+          bodies whose decisions constrain Russia (e.g., anti-doping, chemical
+          weapons investigations). Since 2022, heavy focus on logistics and
+          technology supporting military aid to Ukraine.
+        priority_targets: [UA, US, DE, FR, PL, GB, NL]
+        priority_sectors: [government, military, political, logistics, international-org]
+
+      - id: sandworm
+        name: Sandworm
+        unit: "GTsST, Military Unit 74455"
+        attribution_confidence: high
+        attribution_basis: >
+          US DOJ indictment (Oct 2020) of six Unit 74455 officers for NotPetya,
+          Olympic Destroyer, and Ukraine grid attacks; UK and EU attributions.
+        attack_id: G0034
+        extra_aliases: []
+        strategic_purpose: >
+          Russia's primary destructive cyber capability. Disrupts critical
+          infrastructure (energy, telecoms) in Ukraine, often timed with kinetic
+          or political pressure, and conducts signaling operations against
+          states that challenge Russia. Linked to hacktivist personas used for
+          deniable disruption.
+        priority_targets: [UA, GE, US, FR, KR]
+        priority_sectors: [energy, telecoms, government, media, logistics]
+
+      - id: ember_bear
+        name: Ember Bear
+        unit: "Military Unit 29155"
+        attribution_confidence: high
+        attribution_basis: >
+          Joint CISA/FBI/NSA advisory AA24-249A (Sept 2024) attributes
+          WhisperGate and follow-on operations to GRU Unit 29155.
+        attack_id: G1003
+        extra_aliases: []
+        strategic_purpose: >
+          Unit 29155 is historically known for sabotage and assassination
+          operations abroad; its cyber arm conducts destructive attacks and
+          espionage against Ukraine and NATO states supporting it, often paired
+          with information operations.
+        priority_targets: [UA, US, PL, CZ, EE, LV, LT]
+        priority_sectors: [government, critical-infrastructure, financial, transportation]
+
+  # ---------------------------------------------------------------------------
+  - id: svr
+    service: SVR
+    name: SVR
+    full_name: "Foreign Intelligence Service of the Russian Federation"
+    kind: state
+    reports_to: "President of the Russian Federation"
+    mission: >
+      Russia's civilian foreign intelligence service, successor to the KGB's
+      First Chief Directorate. Collects political, economic, and
+      technological intelligence abroad.
+    cyber_role: >
+      Patient, stealthy strategic espionage. Prioritizes long-term access to
+      governments, diplomats, and the technology and cloud providers that
+      serve them, and avoids disruptive or destructive activity that would
+      expose that access.
+    notes: null
+    actors:
+
+      - id: apt29
+        name: APT29
+        unit: "SVR (unit not publicly attributed)"
+        attribution_confidence: high
+        attribution_basis: >
+          US White House formal attribution of SolarWinds to SVR (April 2021);
+          UK NCSC and allied advisories.
+        attack_id: G0016
+        extra_aliases: []
+        strategic_purpose: >
+          Long-term, stealthy strategic intelligence collection against foreign
+          ministries, think tanks, and the technology providers that give
+          access to them (supply chain, cloud identity). Prioritizes
+          persistence over impact.
+        priority_targets: [US, GB, DE, PL, UA]
+        priority_sectors: [government, diplomatic, technology, think-tank]
+
+  # ---------------------------------------------------------------------------
+  - id: fsb
+    service: FSB
+    name: FSB
+    full_name: "Federal Security Service of the Russian Federation"
+    kind: state
+    reports_to: "President of the Russian Federation"
+    mission: >
+      Russia's main domestic security and counterintelligence service,
+      successor to the KGB's domestic directorates. Also runs intelligence
+      operations in the former Soviet states and holds signals intelligence
+      and information-security responsibilities.
+    cyber_role: >
+      Broad and varied: from Turla's highly sophisticated espionage, to
+      Gamaredon's high-volume collection against Ukraine, to Star Blizzard's
+      credential phishing of Western political figures. Combines intelligence
+      collection with influence aims.
+    notes: null
+    actors:
+
+      - id: turla
+        name: Turla
+        unit: "FSB Center 16"
+        attribution_confidence: high
+        attribution_basis: >
+          US DOJ Operation MEDUSA announcement (May 2023) attributes Snake
+          malware to FSB Center 16; joint Five Eyes advisory.
+        attack_id: G0010
+        extra_aliases: []
+        strategic_purpose: >
+          Highly sophisticated, long-running espionage against foreign
+          governments and embassies, known for hijacking other actors'
+          infrastructure to obscure attribution.
+        priority_targets: [UA, DE, US, FR, KZ]
+        priority_sectors: [government, diplomatic, military, research]
+
+      - id: gamaredon
+        name: Gamaredon
+        unit: "FSB directorate for Crimea and Sevastopol"
+        attribution_confidence: moderate
+        attribution_basis: >
+          Ukraine's SBU publicly identified FSB officers in Crimea (Nov 2021);
+          widely corroborated by vendors but primarily single-government
+          attribution.
+        attack_id: G0047
+        extra_aliases: []
+        strategic_purpose: >
+          High-tempo, low-sophistication espionage against Ukrainian
+          government, military, and law enforcement. Volume over stealth --
+          supports tactical and operational intelligence needs of the war.
+        priority_targets: [UA]
+        priority_sectors: [government, military, law-enforcement]
+
+      - id: star_blizzard
+        name: Star Blizzard
+        unit: "FSB Center 18"
+        attribution_confidence: high
+        attribution_basis: >
+          UK NCSC and Foreign Office attribution to FSB Centre 18 (Dec 2023);
+          US DOJ charges and sanctions issued at the same time.
+        attack_id: G1033
+        extra_aliases: []
+        strategic_purpose: >
+          Credential phishing against politicians, journalists, academics, and
+          NGO staff, with stolen material sometimes leaked to shape political
+          debate in the UK and US.
+        priority_targets: [GB, US, UA]
+        priority_sectors: [political, think-tank, academia, ngo, defense]
+
+  # ---------------------------------------------------------------------------
+  - id: hacktivist
+    service: Hacktivist
+    name: Hacktivist ecosystem
+    full_name: "Pro-Russian hacktivist groups and front personas"
+    kind: non-state
+    reports_to: null
+    mission: >
+      Self-described patriotic volunteer groups that attack the states,
+      companies, and institutions they see as hostile to Russia, mainly
+      through DDoS, defacements, data leaks, and claimed attacks on
+      industrial systems.
+    cyber_role: >
+      Noisy, publicity-driven disruption with high propaganda value and
+      usually low technical impact. The line between genuine volunteers and
+      state operations is blurred: some personas have been linked to GRU
+      units and used as deniable fronts. Every claim needs independent
+      corroboration.
+    notes: >
+      Treat this as a category, not a single organization. Each group's link
+      to the state is assessed separately in its attribution confidence rating.
+    actors:
+
+      - id: noname05716
+        name: NoName057(16)
+        unit: null
+        attribution_confidence: moderate
+        attribution_basis: >
+          Self-declared pro-Russian group. Europol-coordinated Operation
+          Eastwood (July 2025) disrupted infrastructure and issued arrest
+          warrants; links to Russian state organizations reported by
+          investigators.
+        attack_id: null
+        extra_aliases: ["NoName", "DDoSia project"]
+        strategic_purpose: >
+          Volunteer-powered DDoS (via the DDoSia tool) against government,
+          transport, and banking websites in states that support Ukraine. Low
+          technical impact; high signaling and propaganda value, often timed to
+          elections, aid announcements, and summits.
+        priority_targets: [UA, PL, CZ, LT, DE, IT, NL, DK]
+        priority_sectors: [government, transportation, financial, media]
+
+      - id: carr
+        name: Cyber Army of Russia Reborn
+        unit: null
+        attribution_confidence: moderate
+        attribution_basis: >
+          Mandiant (April 2024) assessed the persona's Telegram channels were
+          created or used by Sandworm; US Treasury sanctioned two members
+          (July 2024).
+        attack_id: null
+        extra_aliases: ["CARR", "CyberArmyofRussia_Reborn"]
+        strategic_purpose: >
+          Claims manipulation of operational technology (water, energy) in the
+          US and Europe. Illustrates the GRU-hacktivist overlap: a
+          "grassroots" persona that provides deniability and amplification.
+        priority_targets: [US, PL, FR, UA]
+        priority_sectors: [water, energy, critical-infrastructure]
+
+      - id: killnet
+        name: KillNet
+        unit: null
+        attribution_confidence: low
+        attribution_basis: >
+          Self-declared pro-Russian collective (2022). Ties to the Russian
+          state are asserted by some researchers but not formally attributed
+          by governments.
+        attack_id: null
+        extra_aliases: ["Killnet"]
+        strategic_purpose: >
+          Publicity-driven DDoS campaigns in 2022-2023 against governments,
+          airports, and hospitals in NATO states. Influence and intimidation
+          value exceeded technical impact; the brand fragmented and declined
+          after 2023.
+        priority_targets: [US, LT, IT, DE, RO]
+        priority_sectors: [government, healthcare, transportation]

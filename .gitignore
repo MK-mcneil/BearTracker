@@ -1,0 +1,18 @@
+# Python's compiled cache files -- regenerated automatically, never commit
+__pycache__/
+*.pyc
+
+# Virtual environment (your local Python install for this project)
+.venv/
+venv/
+
+# The raw ATT&CK download is ~55 MB and re-downloadable -- keep it out of git.
+# (attack_groups.json, the small extract, IS committed.)
+data/generated/enterprise-attack.json
+
+# MISP galaxy cache used by collect.py -- re-downloaded monthly
+data/generated/misp-galaxy-threat-actor.json
+
+# OS clutter
+.DS_Store
+Thumbs.db

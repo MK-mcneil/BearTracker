@@ -1,0 +1,648 @@
+# =============================================================================
+# CYBER EVENTS
+# =============================================================================
+# One entry per operation, incident, disclosure, or disruption.
+#
+#   id                unique, e.g. cyb-2017-notpetya
+#   date              YYYY-MM-DD
+#   date_type         occurred | disclosed  (many ops are only known when disclosed)
+#   title             short headline
+#   actor             an `id` from data/actors.yaml
+#   attribution_confidence   low | moderate | high -- confidence THIS event is
+#                     that actor (can be lower than the actor's own confidence)
+#   event_type        espionage | destructive | disruptive | ddos | hack-and-leak
+#                     | law-enforcement | advisory
+#   target_countries  ISO 3166 two-letter codes
+#   target_sectors    tags, consistent with actors.yaml
+#   techniques        MITRE ATT&CK Enterprise technique IDs (validate.py checks
+#                     these against the real ATT&CK list)
+#   related_geo       OPTIONAL. ids from geopolitical.yaml, added only when I want to
+#                     add geopol context
+#   source            name, url, and an Admiralty rating:
+#                       reliability A-F  (how reliable is the SOURCE)
+#                       credibility 1-6  (how credible is THIS INFORMATION)
+#   analyst_note      my analysis, especially of any geopolitical link
+#   verified          true once YOU have personally checked the source
+# =============================================================================
+
+- id: cyb-2015-ua-grid
+  date: 2015-12-23
+  date_type: occurred
+  title: 2015 Ukraine Electric Power Attack
+  actor: sandworm
+  attribution_confidence: high
+  event_type: destructive
+  target_countries: [UA]
+  target_sectors: [energy]
+  techniques: [T1566.001, T1078, T1021, T1485, T1561.002]
+  source:
+    name: "CISA ICS Alert IR-ALERT-H-16-056-01"
+    url: "https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    The first known attack targeting OT systems resulting in disruption to civilian services. 
+    Sandworm operatives utilized spear-phishing techniques to deliver BlackEnergy malware 
+    to gain initial access months before the attack. Sandworm then leveraged stolen credentials 
+    and remote access tools to take control of operator workstations and remotely disconnect substations.
+    The attack cut power for about 225,000 customers across three distribution companies (Prykarpattyaoblenergo, 
+    Chernivtsioblenergo, and Kyivoblenergo).
+  verified: true
+
+- id: cyb-2016-industroyer
+  date: 2016-12-17
+  date_type: occurred
+  title: Industroyer 
+  actor: sandworm
+  attribution_confidence: high
+  event_type: destructive
+  target_countries: [UA]
+  target_sectors: [energy]
+  techniques: [T1485, T1543.003]
+  source:
+    name: "ESET WeLiveSecurity"
+    url: "https://attack.mitre.org/software/S0604/"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    Sandworm deployed custom-built Industroyer malware to disrupt Kyiv's electric grid. The attack briefly 
+    cut power to roughly one-fifth of Kyiv for about an hour, and was widely considered as much a capability demonstration 
+    as a disruption. Industroyer (also known as CrashOverride) was the first known malware purpose-built to target 
+    and impact electric grid operations. 
+  verified: true
+
+- id: cyb-2016-dnc
+  date: 2016-06-14
+  date_type: disclosed
+  title: Democratic National Committee Breach 
+  actor: apt28
+  attribution_confidence: high
+  event_type: hack-and-leak
+  target_countries: [US]
+  target_sectors: [political]
+  techniques: [T1566.002, T1078, T1560]
+  source:
+    name: "US DOJ indictment of 12 GRU officers (July 2018)"
+    url: "https://www.justice.gov/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    APT28 operators gained access to DNC, DCCC, and other Democrat systems associated with Hillary Clinton's presidential campiagn, 
+    stole sensitive documents, and leaked the files via DCLeaks, Guccifer 2.0, and WikiLeaks ahead of the election. This activity 
+    almost certainly aimed to influence the outcome of the 2016 US Presidential Election.
+  verified: true
+
+- id: cyb-2017-notpetya
+  date: 2017-06-27
+  date_type: occurred
+  title: NotPetya 
+  actor: sandworm
+  attribution_confidence: high
+  event_type: destructive
+  target_countries: [UA, US, DK, GB, DE, FR]
+  target_sectors: [financial, logistics, government, energy]
+  techniques: [T1195.002, T1210, T1003.001, T1486, T1490]
+  source:
+    name: "US DOJ indictment of six GRU Unit 74455 officers (Oct 2020)"
+    url: "https://www.justice.gov/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    NotPetya remains the most disruptive and costly cyber attack in history, costing an estimated USD 10 billion
+    in global damages. Sandworm distrubted a highly destructive wiper malware dubbed NotPetya, via a backdoor in 
+    the update servers of M.E.Doc, a widely used Ukrainian tax and accounting software. NotPetya used worm-like 
+    capabilities that enabled the malware to rapidly self-propogate across Windows networks, snarling major corporations 
+    around the globe, and famously crippling shipping giant Maersk. 
+  verified: true
+
+- id: cyb-2018-olympic-destroyer
+  date: 2018-02-09
+  date_type: occurred
+  title: Olympic Destroyer 
+  actor: sandworm
+  attribution_confidence: high
+  event_type: destructive
+  target_countries: [KR]
+  target_sectors: [sport, government]
+  techniques: [T1485, T1490, T1036]
+  source:
+    name: "US DOJ indictment of six GRU Unit 74455 officers (Oct 2020)"
+    url: "https://www.justice.gov/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    Sandworm deployed Olympic Destroyer wiper malware to compromise thousands of devices supporting the PyeongChang Olympic Games. The attack 
+    disrupted stadium Wi-Fi, ticketing gates, broadcasts, and the official Olympics app. The malware code included false flag indicators designed 
+    to confuse investigators by suggesting North Korean involvement.
+  verified: true
+
+- id: cyb-2018-opcw
+  date: 2018-04-13
+  date_type: occurred
+  title: GRU close-access Wi-Fi operation against OPCW, The Hague
+  actor: apt28
+  attribution_confidence: high
+  event_type: espionage
+  target_countries: [NL]
+  target_sectors: [international-org]
+  techniques: [T1669]
+  source:
+    name: "US DOJ charges against GRU officers (Oct 2018)"
+    url: "https://www.justice.gov/opa/pr/us-charges-russian-gru-officers-international-hacking-and-related-influence-and"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    Dutch MIVD disrupted a Unit 26165 team parked outside the OPCW while it
+    was investigating the Skripal poisoning. Shows cyber operations directly
+    serving a political crisis.
+  verified: false
+
+- id: cyb-2019-georgia
+  date: 2019-10-28
+  date_type: occurred
+  title: Mass defacement of Georgian websites and TV disruption
+  actor: sandworm
+  attribution_confidence: high
+  event_type: disruptive
+  target_countries: [GE]
+  target_sectors: [government, media]
+  techniques: [T1491.002]
+  source:
+    name: "UK Government attribution (Feb 2020)"
+    url: "https://www.gov.uk/government/news/uk-condemns-russias-gru-over-georgia-cyber-attacks"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    Thousands of websites defaced, including the presidency's and courts'.
+    The UK's NCSC judged the GRU "almost certainly" responsible; the UK, US
+    and Georgia attributed it publicly in February 2020.
+  verified: false
+
+- id: cyb-2020-solarwinds
+  date: 2020-12-13
+  date_type: disclosed
+  title: SolarWinds 
+  actor: apt29
+  attribution_confidence: high
+  event_type: espionage
+  target_countries: [US, GB, BE]
+  target_sectors: [government, technology]
+  techniques: [T1195.002, T1606.002, T1078.004]
+  source:
+    name: "CISA Emergency Directive 21-01"
+    url: "https://www.cisa.gov/news-events/directives/ed-21-01-mitigate-solarwinds-orion-code-compromise"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    APT29 injected backdoor malware, dubbed Sunburst, into routine updates for SolarWinds Orion IT monitoring software around March 2020. 
+    Roughly 18,000 customers received the trojanized update, though APT29 strategically chose several targets for follow-on intrusions, 
+    including several US government agencies. 
+  verified: true
+
+- id: cyb-2022-whispergate
+  date: 2022-01-13
+  date_type: occurred
+  title: WhisperGate wiper and defacements hit Ukrainian government
+  actor: ember_bear
+  attribution_confidence: high
+  event_type: destructive
+  target_countries: [UA]
+  target_sectors: [government]
+  techniques: [T1561.002, T1485, T1491.002]
+  source:
+    name: "Microsoft Threat Intelligence"
+    url: "https://www.microsoft.com/en-us/security/blog/2022/01/15/destructive-malware-targeting-ukrainian-organizations/"
+    reliability: B
+    credibility: 2
+  analyst_note: >
+    Wiper disguised as ransomware, deployed alongside defacements of
+    government websites. Later attributed to GRU Unit 29155 (CISA AA24-249A).
+  verified: false
+
+- id: cyb-2022-hermeticwiper
+  date: 2022-02-23
+  date_type: occurred
+  title: HermeticWiper deployed hours before invasion
+  actor: sandworm
+  attribution_confidence: moderate
+  event_type: destructive
+  target_countries: [UA, LV, LT]
+  target_sectors: [government, financial]
+  techniques: [T1561.002, T1485]
+  source:
+    name: "ESET WeLiveSecurity"
+    url: "https://www.welivesecurity.com/2022/02/24/hermeticwiper-new-data-wiping-malware-hits-ukraine/"
+    reliability: B
+    credibility: 2
+  analyst_note: >
+    ESET did not attribute it at the time. Microsoft tracked the related
+    FoxBlade malware to IRIDIUM (Sandworm). That's why confidence here is
+    moderate.
+  verified: false
+
+- id: cyb-2022-viasat
+  date: 2022-02-24
+  date_type: occurred
+  title: Viasat KA-SAT modems wiped (AcidRain)
+  actor: sandworm
+  attribution_confidence: low
+  event_type: destructive
+  target_countries: [UA, DE, FR, PL]
+  target_sectors: [telecoms, military, energy]
+  techniques: [T1485, T1495]
+  source:
+    name: "UK Government attribution (May 2022)"
+    url: "https://www.gov.uk/government/news/russia-behind-cyber-attack-with-europe-wide-impact-an-hour-before-ukraine-invasion"
+    reliability: A
+    credibility: 2
+  analyst_note: >
+    Governments attributed the attack to Russia (the UK specifically to the
+    GRU), but not publicly to a named unit. The link to Sandworm rests on
+    vendor code-overlap analysis (SentinelOne: AcidRain resembles VPNFilter),
+    hence low confidence. Knocked out about 5,800 German wind turbines'
+    remote monitoring.
+  verified: false
+
+- id: cyb-2022-industroyer2
+  date: 2022-04-08
+  date_type: occurred
+  title: Industroyer2 attack on Ukrainian substations thwarted
+  actor: sandworm
+  attribution_confidence: high
+  event_type: destructive
+  target_countries: [UA]
+  target_sectors: [energy]
+  techniques: [T1485, T1053.005]
+  source:
+    name: "ESET WeLiveSecurity"
+    url: "https://www.welivesecurity.com/2022/04/12/industroyer2-industroyer-reloaded/"
+    reliability: B
+    credibility: 2
+  analyst_note: >
+    Scheduled for the evening of April 8. CERT-UA and ESET stopped it.
+    Combined with CaddyWiper.
+  verified: false
+
+- id: cyb-2022-ot-outage
+  date: 2022-10-10
+  date_type: occurred
+  title: Sandworm OT attack causes power outage, same day as missile strikes
+  actor: sandworm
+  attribution_confidence: high
+  event_type: destructive
+  target_countries: [UA]
+  target_sectors: [energy]
+  techniques: [T1059, T1485]
+  source:
+    name: "Mandiant / Google Cloud Threat Intelligence (Nov 2023)"
+    url: "https://cloud.google.com/blog/topics/threat-intelligence/sandworm-disrupts-power-ukraine-operational-technology"
+    reliability: B
+    credibility: 2
+  analyst_note: >
+    The breakers were tripped on Oct 10, the first day of mass missile
+    strikes on Ukrainian energy, and a CaddyWiper attack followed on Oct 12.
+    Mandiant says it can't prove the timing was deliberate, only that it was
+    highly coincidental. A good case for careful estimative language:
+    "likely coordinated" rather than "coordinated." 
+  verified: false
+
+- id: cyb-2023-snake-medusa
+  date: 2023-05-09
+  date_type: disclosed
+  title: FBI Operation MEDUSA disrupts Turla's Snake network
+  actor: turla
+  attribution_confidence: high
+  event_type: law-enforcement
+  target_countries: [US, DE, FR, UA]
+  target_sectors: [government, diplomatic]
+  techniques: [T1014, T1090.003]
+  source:
+    name: "US DOJ press release"
+    url: "https://www.justice.gov/opa/pr/justice-department-announces-court-authorized-disruption-snake-malware-network-controlled-russias"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    Snake had been in use for about 20 years. The disruption used a
+    court-authorized tool, PERSEUS, to make the implants disable themselves.
+  verified: false
+
+- id: cyb-2023-star-blizzard-uk
+  date: 2023-12-07
+  date_type: disclosed
+  title: UK exposes FSB Centre 18 campaign against politicians
+  actor: star_blizzard
+  attribution_confidence: high
+  event_type: hack-and-leak
+  target_countries: [GB]
+  target_sectors: [political, think-tank]
+  techniques: [T1566.002, T1585.002]
+  source:
+    name: "UK NCSC"
+    url: "https://www.ncsc.gov.uk/news/uk-and-allies-expose-cyber-campaign-attempted-political-interference"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    NCSC assessed the group is "almost certainly" subordinate to FSB Centre
+    18. Activity included spear-phishing UK MPs since at least 2015 and the
+    UK-US trade documents leaked before the 2019 general election. The UK
+    sanctioned two members.
+  verified: false
+
+- id: cyb-2023-kyivstar
+  date: 2023-12-12
+  date_type: occurred
+  title: Kyivstar mobile network knocked offline
+  actor: sandworm
+  attribution_confidence: moderate
+  event_type: destructive
+  target_countries: [UA]
+  target_sectors: [telecoms]
+  techniques: [T1485]
+  source:
+    name: "Reuters interview with SBU cyber chief (Jan 2024)"
+    url: "https://www.reuters.com/world/europe/russian-hackers-were-inside-ukraine-telecoms-giant-months-cyber-spy-chief-2024-01-04/"
+    reliability: B
+    credibility: 2
+  analyst_note: >
+    Ukraine's largest mobile operator, with about 24 million subscribers. The
+    hacktivist persona Solntsepyok claimed it; the SBU says the attackers
+    had been inside since at least May 2023 and is "pretty sure" it was
+    Sandworm. Another example of a GRU unit operating behind a front.
+  verified: false
+
+- id: cyb-2024-texas-water
+  date: 2024-01-18
+  date_type: occurred
+  title: CARR claims manipulation of Texas water utility controls
+  actor: carr
+  attribution_confidence: moderate
+  event_type: disruptive
+  target_countries: [US]
+  target_sectors: [water]
+  techniques: [T1133, T1078]
+  source:
+    name: "Mandiant APT44 report (April 2024)"
+    url: "https://cloud.google.com/blog/topics/threat-intelligence/apt44-unearthing-sandworm"
+    reliability: B
+    credibility: 3
+  analyst_note: >
+    A water tank overflowed in Muleshoe, TX. CARR posted videos of HMI
+    interfaces. Mandiant judges APT44 can "direct and influence" CARR, but
+    noted it couldn't confirm APT44 carried out these specific OT
+    intrusions. That's why confidence here is moderate. Date is approximate
+    (month).
+  verified: false
+
+- id: cyb-2024-midnight-blizzard-msft
+  date: 2024-01-19
+  date_type: disclosed
+  title: Microsoft discloses APT29 access to corporate email
+  actor: apt29
+  attribution_confidence: high
+  event_type: espionage
+  target_countries: [US]
+  target_sectors: [technology]
+  techniques: [T1110.003, T1078.004, T1098.001]
+  source:
+    name: "Microsoft Security Response Center"
+    url: "https://msrc.microsoft.com/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard/"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    Password spraying against a legacy test tenant, then OAuth app abuse.
+    Senior leadership mailboxes were accessed, apparently to learn what
+    Microsoft knew about APT29.
+  verified: false
+
+- id: cyb-2024-moobot
+  date: 2024-02-15
+  date_type: disclosed
+  title: FBI disrupts APT28 router botnet (Operation Dying Ember)
+  actor: apt28
+  attribution_confidence: high
+  event_type: law-enforcement
+  target_countries: [US]
+  target_sectors: [technology]
+  techniques: [T1584.008, T1090]
+  source:
+    name: "US DOJ press release"
+    url: "https://www.justice.gov/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian-federation"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    APT28 had taken over hundreds of Ubiquiti routers already compromised by
+    criminal Moobot malware, a case of reusing criminal infrastructure.
+  verified: false
+
+- id: cyb-2024-gru29155-advisory
+  date: 2024-09-05
+  date_type: disclosed
+  title: Joint advisory attributes WhisperGate and more to GRU Unit 29155
+  actor: ember_bear
+  attribution_confidence: high
+  event_type: advisory
+  target_countries: [UA, US]
+  target_sectors: [government, critical-infrastructure]
+  techniques: [T1595, T1190, T1491.002]
+  source:
+    name: "CISA Advisory AA24-249A"
+    url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-249a"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    Formally links the cyber unit to Unit 29155, known for sabotage and
+    assassinations. Notes scanning of NATO member infrastructure.
+  verified: false
+
+- id: cyb-2025-apt28-logistics
+  date: 2025-05-21
+  date_type: disclosed
+  title: Advisory on APT28 targeting of Western logistics supporting Ukraine
+  actor: apt28
+  attribution_confidence: high
+  event_type: advisory
+  target_countries: [US, DE, PL, FR, NL, CZ]
+  target_sectors: [logistics, transportation, technology]
+  techniques: [T1110.003, T1566, T1190]
+  source:
+    name: "CISA Advisory AA25-141A"
+    url: "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    Includes targeting of IP cameras near border crossings and rail hubs to
+    watch aid shipments, cyber espionage directly supporting military
+    logistics intelligence.
+  verified: false
+
+- id: cyb-2025-eastwood
+  date: 2025-07-14
+  date_type: occurred
+  title: Europol Operation Eastwood disrupts NoName057(16)
+  actor: noname05716
+  attribution_confidence: high
+  event_type: law-enforcement
+  target_countries: [DE, NL, CZ, FR, SE]
+  target_sectors: [government]
+  techniques: [T1498]
+  source:
+    name: "Eurojust press release"
+    url: "https://www.eurojust.europa.eu/news/hacktivist-group-responsible-cyberattacks-critical-infrastructure-europe-taken-down"
+    reliability: A
+    credibility: 1
+  analyst_note: >
+    Operation ran July 14-17: over 100 servers disrupted, 2 arrests, and
+    German arrest warrants for 6 people in Russia. Weeks earlier, Dutch
+    authorities had tied the group to DDoS attacks on municipalities around
+    the NATO summit. Watch for rebranding and recovery.
+  verified: false
+
+- id: cyb-2026-advisory-cold-relic
+  date: 2026-11-17
+  date_type: disclosed
+  title: 'Advisory: COLD RELIC Impersonation and Subsequent Compromise'
+  actor: star_blizzard
+  attribution_confidence: high
+  event_type: advisory
+  target_countries:
+  - null
+  target_sectors:
+  - government
+  - ngo
+  techniques:
+  - T1078.004
+  - T1082
+  - T1083
+  - T1087.004
+  - T1098.005
+  - T1114.002
+  - T1119
+  - T1528
+  - T1530
+  - T1552.001
+  - T1567.002
+  - T1621
+  source:
+    name: Google Threat Intelligence
+    url: https://cloud.google.com/blog/topics/threat-intelligence/cold-relic-a-case-study-in-impersonation-and-compromise/
+    reliability: A
+    credibility: 1
+  analyst_note: Google Threat Intelligence advisory detailing an attack chain attributed to
+    Star Blizzard that targets individuals who possess information or data of strategic importance
+    to Russia. The attack chain begins with sophisticated social engineering and spear-phishing
+    techniques that direct victims to malicious domains. These domains enable Star Blizzard
+    to steal credentials and authentication tokens utilized to gain initial access. Once inside
+    the target system, Star Blizzard conducts aggressive data collection and exfiltration
+    activities.
+  verified: true
+- id: cyb-2025-turla-targets-kazakh
+  date: 2025-11-10
+  date_type: occurred
+  title: Turla Targets Kazakh Government Entity With Cereal Malware
+  actor: turla
+  attribution_confidence: high
+  event_type: advisory
+  target_countries:
+  - KZ
+  target_sectors:
+  - government
+  techniques:
+  - T1587.001
+  - T1106
+  - T1047
+  - T1574.001
+  - T1055.001
+  - T1620
+  - T1027.002
+  - T1027.009
+  - T1027.013
+  - T1140
+  - T1070.004
+  - T1078.002
+  - T1078.003
+  - T1036.005
+  - T1003.004
+  - T1018
+  - T1083
+  - T1135
+  - T1087.002
+  - T1069.002
+  - T1057
+  - T1114.002
+  - T1119
+  - T1560.002
+  - T1005
+  - T1039
+  - T1074.001
+  - T1071.001
+  - T1573.001
+  - T1573.001
+  - T1573.002
+  - T1132.001
+  - T1041
+  source:
+    name: ESET WeLiveSecurity
+    url: https://www.welivesecurity.com/en/eset-research/exchange-for-breakfast-turlas-cereal-tricks-are-not-for-kids/
+    reliability: A
+    credibility: 1
+  analyst_note: Turla operatives deployed Cereal malware at a Kazakh government organization
+    to exfiltrate emails that offered strategic intelligence. Cereal is a modular toolset
+    designed to run on compromised Microsoft Exchange servers and forward copies of relevant
+    emails to Turla operatives.
+  verified: true
+
+- id: cyb-2025-turla-targets-romanian
+  date: 2025-11-10
+  date_type: occurred
+  title: Turla Targets Romanian Government Entity With Cereal Malware
+  actor: turla
+  attribution_confidence: high
+  event_type: advisory
+  target_countries:
+  - RO
+  target_sectors:
+  - government
+  techniques:
+  - T1587.001
+  - T1106
+  - T1047
+  - T1574.001
+  - T1055.001
+  - T1620
+  - T1027.002
+  - T1027.009
+  - T1027.013
+  - T1140
+  - T1070.004
+  - T1078.002
+  - T1078.003
+  - T1036.005
+  - T1003.004
+  - T1018
+  - T1083
+  - T1135
+  - T1087.002
+  - T1069.002
+  - T1057
+  - T1114.002
+  - T1119
+  - T1560.002
+  - T1005
+  - T1039
+  - T1074.001
+  - T1071.001
+  - T1573.001
+  - T1573.001
+  - T1573.002
+  - T1132.001
+  - T1041
+  source:
+    name: ESET WeLiveSecurity
+    url: https://www.welivesecurity.com/en/eset-research/exchange-for-breakfast-turlas-cereal-tricks-are-not-for-kids/
+    reliability: A
+    credibility: 1
+  analyst_note: Turla operatives deployed Cereal malware at a Romanian government organization
+    to exfiltrate emails that offered strategic intelligence. Cereal is a modular toolset
+    designed to run on compromised Microsoft Exchange servers and forward copies of relevant
+    emails to Turla operatives.
+  verified: true

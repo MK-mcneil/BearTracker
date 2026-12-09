@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SAMPLE DATA for tests only. Every item is invented. -->
+<rss version="2.0">
+<channel>
+  <title>Sample Vendor Research</title>
+  <link>https://example.org/</link>
+  <description>Test fixture</description>
+  <item>
+    <title>SAMPLE: Seashell Blizzard targets Polish energy firms</title>
+    <link>https://example.org/research/seashell-polish-energy?utm_source=rss</link>
+    <pubDate>Fri, 20 Nov 2026 09:00:00 GMT</pubDate>
+    <description><![CDATA[<p>The group used PowerShell (T1059.001) and a made-up technique T9999 against <b>energy</b> companies in Poland.</p>]]></description>
+  </item>
+  <item>
+    <title>SAMPLE: Snake game app review</title>
+    <link>https://example.org/reviews/snake-game</link>
+    <pubDate>Wed, 18 Nov 2026 09:00:00 GMT</pubDate>
+    <description>A classic mobile game returns. Nothing to do with security.</description>
+  </item>
+  <item>
+    <title>SAMPLE: Void Blizzard phishing against Dutch government</title>
+    <link>https://example.org/research/void-blizzard-dutch</link>
+    <pubDate>Sun, 15 Nov 2026 09:00:00 GMT</pubDate>
+    <description>A Russian espionage group phished staff at Dutch ministries.</description>
+  </item>
+  <item>
+    <title>SAMPLE: Russian state-sponsored actors exploit edge routers</title>
+    <link>https://example.org/research/russian-routers</link>
+    <pubDate>Tue, 10 Nov 2026 09:00:00 GMT</pubDate>
+    <description>Unnamed actors compromised routers at telecom providers in Germany.</description>
+  </item>
+  <item>
+    <title>SAMPLE: Old APT28 report</title>
+    <link>https://example.org/research/old-apt28</link>
+    <pubDate>Wed, 01 May 2019 09:00:00 GMT</pubDate>
+    <description>Too old to collect.</description>
+  </item>
+  <item>
+    <title>SAMPLE: APT28 logistics advisory (already in dataset)</title>
+    <link>https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a/</link>
+    <pubDate>Thu, 12 Nov 2026 09:00:00 GMT</pubDate>
+    <description>Same URL as an existing event, so it must be skipped.</description>
+  </item>
+  <item>
+    <title>SAMPLE: New Callisto moon images released</title>
+    <link>https://example.org/space/callisto</link>
+    <pubDate>Sun, 08 Nov 2026 09:00:00 GMT</pubDate>
+    <description>Astronomy news.</description>
+  </item>
+  <item>
+    <title>SAMPLE: COLDRIVER phishing hits NGOs; APT29 also active</title>
+    <link>https://example.org/research/coldriver-ngos</link>
+    <pubDate>Thu, 05 Nov 2026 09:00:00 GMT</pubDate>
+    <description>Star Blizzard (COLDRIVER) sent credential phishing to NGO staff in the United Kingdom.</description>
+  </item>
+</channel>
+</rss>

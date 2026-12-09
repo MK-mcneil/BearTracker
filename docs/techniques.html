@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Techniques | BearTracker</title>
+  <meta name="description" content="MITRE ATT&CK techniques used by Russian threat actors, compared actor by actor.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-nav" id="site-nav"></header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1 class="display-lg">Techniques</h1>
+        <p class="lede">How the tracked actors operate, mapped to MITRE ATT&amp;CK. Choose a tactic to see which actors use each technique, and where their methods overlap.</p>
+      </div>
+    </section>
+
+    <div class="wrap" style="padding-bottom:80px">
+      <div class="strip" id="strip" role="tablist" aria-label="ATT&amp;CK tactics"></div>
+
+      <div class="table-tools">
+        <label class="search"><span class="visually-hidden">Search Techniques</span><span id="search-icon"></span>
+          <input id="q" type="search" placeholder="Search by technique name or ID"></label>
+        <div class="pill-row" role="group" aria-label="Which evidence to show">
+          <button class="pill" type="button" data-src="all" aria-pressed="true">ATT&amp;CK and operations</button>
+          <button class="pill" type="button" data-src="observed" aria-pressed="false">Tracked operations only</button>
+        </div>
+      </div>
+
+      <div class="matrix-legend" id="legend"></div>
+      <p class="muted small" id="summary" aria-live="polite"></p>
+      <div class="grid-table" id="grid" role="tabpanel"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="techniques.js"></script>
+</body>
+</html>
