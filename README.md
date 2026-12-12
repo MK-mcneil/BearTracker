@@ -2,7 +2,7 @@
 
 **An open-source tracker of Russian state and hacktivist cyber operations, organized by actor, intelligence service, target and technique.**
 
-🔗 **Live dashboard:** `https://github.com/MK-mcneil/BearTracker`
+🔗 **Live dashboard:** `https://mk-mcneil.github.io/BearTracker`
 
 This project tracks Russian cyber operations with the sourcing discipline of an intelligence product: **who did it, which service they answer to, what they targeted, how they did it, and how confident we can be in each of those judgments.**
 
